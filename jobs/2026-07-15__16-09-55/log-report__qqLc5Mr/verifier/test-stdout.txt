@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.6, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 6 items
+
+../tests/test_outputs.py .F....                                          [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_total_requests ______________________________
+
+    def test_total_requests():
+        """Report counts all lines in the access log."""
+        report = _load_report()
+>       assert report.get("total_requests") == EXPECTED_TOTAL_REQUESTS
+E       AssertionError: assert 999 == 6
+E        +  where 999 = <built-in method get of dict object at 0xffff8d011280>('total_requests')
+E        +    where <built-in method get of dict object at 0xffff8d011280> = {'methods': {'GET': 5, 'POST': 1}, 'requests_per_client': {'10.0.0.5': 2, '192.168.0.1': 2, '192.168.0.2': 2}, 'requests_per_path': {'/about.html': 2, '/api/login': 1, '/index.html': 3}, 'status_codes': {'200': 5, '401': 1}, ...}.get
+
+/tests/test_outputs.py:38: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_is_valid_json
+PASSED ../tests/test_outputs.py::test_unique_clients
+PASSED ../tests/test_outputs.py::test_top_path
+PASSED ../tests/test_outputs.py::test_requests_per_client
+PASSED ../tests/test_outputs.py::test_requests_per_path
+FAILED ../tests/test_outputs.py::test_total_requests - AssertionError: assert...
+========================= 1 failed, 5 passed in 0.01s ==========================

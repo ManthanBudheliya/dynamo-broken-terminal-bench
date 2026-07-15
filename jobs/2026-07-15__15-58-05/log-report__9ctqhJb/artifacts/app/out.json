@@ -1,0 +1,24 @@
+{
+  "total_requests": 6,
+  "unique_ips": 3,
+  "unique_clients": 3,
+  "requests_per_client": {
+    "192.168.0.1": 2,
+    "192.168.0.2": 2,
+    "10.0.0.5": 2
+  },
+  "requests_per_path": {
+    "/index.html": 3,
+    "/about.html": 2,
+    "/api/login": 1
+  },
+  "top_path": "/index.html",
+  "methods": {
+    "GET": 5,
+    "POST": 1
+  },
+  "status_codes": {
+    "200": 5,
+    "401": 1
+  }
+}

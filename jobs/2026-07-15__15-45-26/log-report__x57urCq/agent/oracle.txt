@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/solution/solve.py", line 108, in <module>
+    main()
+    ~~~~^^
+  File "/solution/solve.py", line 101, in main
+    report = parse_log(LOG_PATH)
+  File "/solution/solve.py", line 28, in parse_log
+    with path.open() as f:
+         ~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/environment/access.log'
